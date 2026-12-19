@@ -1,8 +1,7 @@
 # medpl
 a work in progress mediaplayer for linux in golang using libvlc
 
-# Reason
-why create this ?
+# why create this ?
 
 i wanted to learn a new programming language and chose the path i had no clue where to even begin.
 > and yes, that does mean that the code seen here is not and will not be the best neither will the implementations
