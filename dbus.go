@@ -54,7 +54,7 @@ func CreateDbusInstance(player *Player, name string) (*DbusInstance, error) {
 		return nil, fmt.Errorf("failed to request conn name %w", err)
 	}
 	if res != dbus.RequestNameReplyPrimaryOwner {
-		return nil, fmt.Errorf("failed to request name, bus with name %s already exists", res.String())
+		return nil, fmt.Errorf("failed to request name, bus with name %s already exists", "org.mpris.MediaPlayer2." + name)
 	}
 
 	return dbusIns, nil
