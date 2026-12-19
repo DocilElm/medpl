@@ -19,7 +19,7 @@ func (m *MediaPlayer2) properties() map[string]*prop.Prop {
 		"CanQuit":      newProp(false, nil),
 		"CanRaise":     newProp(false, nil),
 		"HasTrackList": newProp(false, nil),
-		"Identity":     newProp("tidl", nil),
+		"Identity":     newProp("medpl", nil),
 		"SupportedUriSchemes": newProp([]string{}, nil),
 		"SupportedMimeTypes":  newProp([]string{}, nil),
 	}
