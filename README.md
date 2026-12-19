@@ -23,6 +23,7 @@ massive thanks to:
 * [freedesktop's MPRIS specifications](https://wiki.freedesktop.org/Specifications/mpris-spec/metadata/) helped understand MPRIS a little more
 * [freedesktop's MPRIS interface](https://specifications.freedesktop.org/mpris/latest/Player_Interface.html) helped understanding MPRIS implementation itself
 * [GodBus's dbus](https://github.com/godbus/dbus) very useful dbus bindings while also having pretty decent usage examples
+* [adrg's libvlc-go](https://github.com/adrg/libvlc-go) bindings for libvlc to be able to use them in `go`, has pretty good usage examples as well
 
 # License
 medpl is licensed under the [GPL 3.0 License](https://github.com/DocilElm/medpl/blob/main/LICENSE)
