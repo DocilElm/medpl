@@ -89,7 +89,15 @@ func (m *MediaPlayer2) Next() *dbus.Error {
 
 func (m *MediaPlayer2) Previous() *dbus.Error {
 	// TODO: set metadata
-	if err := m.player.ListPlayer.PlayPrevious(); err != nil {
+	player, err := m.player.GetPlayer()
+	if err == nil {
+		mediaPos, err := player.MediaTime()
+		if err == nil && mediaPos > 2000 {
+			player.SetMediaPosition(0)
+			return nil
+		}
+	}
+	if err = m.player.ListPlayer.PlayPrevious(); err != nil {
 		return dbus.MakeFailedError(err)
 	}
 
