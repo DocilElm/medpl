@@ -25,6 +25,15 @@ func NewPlayer(name string) (*Player, error) {
 		return nil, fmt.Errorf("failed to create new list player %w", err)
 	}
 
+	player, err := listPlayer.Player()
+	if err != nil {
+		return nil, fmt.Errorf("failed to retreive underlying player %w", err)
+	}
+
+	if err = player.SetRole(vlc.PlayerRoleMusic); err != nil {
+		return nil, fmt.Errorf("failed to set underlying player role %w", err)
+	}
+
 	mediaList, err := vlc.NewMediaList()
 	if err != nil {
 		return nil, fmt.Errorf("failed to create new media list %w", err)
