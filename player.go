@@ -45,7 +45,7 @@ func NewPlayer(name string) (*Player, error) {
 
 	return &Player{
 		ListPlayer: listPlayer,
-		MediaList: mediaList,
+		MediaList:  mediaList,
 	}, nil
 }
 
@@ -87,6 +87,10 @@ func (p *Player) Pause() error {
 
 func (p *Player) TogglePause() error {
 	return p.ListPlayer.TogglePause()
+}
+
+func (p *Player) IsPlaying() bool {
+	return p.ListPlayer.IsPlaying()
 }
 
 func (p *Player) GetPlayer() (*vlc.Player, error) {
