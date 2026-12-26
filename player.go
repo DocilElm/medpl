@@ -74,7 +74,7 @@ func (p *Player) ParseUrls(urls []string) ([]*vlc.Media, error) {
 	for _, url := range urls {
 		media, err := vlc.NewMediaFromURL(url)
 		if err != nil {
-			return nil, fmt.Errorf("failed to add media from parseUrls %w", err)
+			return nil, fmt.Errorf("failed to create media from parseUrls %w", err)
 		}
 		if err = media.ParseWithOptions(-1, vlc.MediaParseNetwork); err != nil {
 			return nil, fmt.Errorf("failed to parse media via network from parseUrls %w", err)
@@ -101,6 +101,32 @@ func (p *Player) StreamPaths(paths []string) error {
 	}
 
 	return nil
+}
+
+// parses the path's media data and stores it in the [vlc.Media]'s metadata
+// so it can be used to set the dbus metadata later on rather than manually
+// having to store this data
+//  // NOTE: this does NOT play the media, you have to manually do that
+//  // after each media is parsed
+func (p *Player) ParsePaths(paths []string) ([]*vlc.Media, error) {
+	mediaList := []*vlc.Media{}
+
+	for _, path := range paths {
+		media, err := vlc.NewMediaFromPath(path)
+		if err != nil {
+			return nil, fmt.Errorf("failed to create media from parsePaths %w", err)
+		}
+		if err = media.ParseWithOptions(-1, vlc.MediaParseLocal, vlc.MediaParseNetwork); err != nil {
+			return nil, fmt.Errorf("failed to parse media via local/network from parsePaths %w", err)
+		}
+		if err = p.MediaList.AddMedia(media); err != nil {
+			return nil, fmt.Errorf("failed to add media from parsePaths to mediaList %w", err)
+		}
+
+		mediaList = append(mediaList, media)
+	}
+
+	return mediaList, nil
 }
 
 func (p *Player) Play() error {
