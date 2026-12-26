@@ -123,6 +123,21 @@ func (p *Player) GetPlayer() (*vlc.Player, error) {
 	return p.ListPlayer.Player()
 }
 
+// returns the currently playing media (or error)
+func (p *Player) GetMedia() (*vlc.Media, error) {
+	player, err := p.GetPlayer()
+	if err != nil {
+		return nil, err
+	}
+
+	media, err := player.Media()
+	if err != nil {
+		return nil, err
+	}
+
+	return media, nil
+}
+
 func (p *Player) ReleaseMedia() error {
 	p.ListPlayer.Stop()
 	return p.ListPlayer.MediaList().Release()
