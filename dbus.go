@@ -2,6 +2,7 @@ package medpl
 
 import (
 	"fmt"
+	"time"
 
 	"github.com/godbus/dbus/v5"
 	"github.com/godbus/dbus/v5/prop"
@@ -79,6 +80,18 @@ func (d *DbusInstance) SetMetadata(trackMetadata *TrackMetadata) error {
 		dbus.MakeVariant(*meta),
 	)
 	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (d *DbusInstance) SetPosition(dur time.Duration) error {
+	err := d.props.Set("org.mpris.MediaPlayer2.Player", "Position", dbus.MakeVariant(dur.Microseconds()))
+	if err != nil {
+		return err
+	}
+	if err := d.conn.Emit("/org/mpris/MediaPlayer2", "org.mpris.MediaPlayer2.Player.Seeked", dur.Microseconds()); err != nil {
 		return err
 	}
 
