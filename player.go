@@ -138,6 +138,16 @@ func (p *Player) GetMedia() (*vlc.Media, error) {
 	return media, nil
 }
 
+// gets the [vlc.EventManager] from the current [Player.ListPlayer]
+func (p *Player) GetEventManager() (*vlc.EventManager, error) {
+	manager, err := p.ListPlayer.EventManager()
+	if err != nil {
+		return nil, err
+	}
+
+	return manager, err
+}
+
 func (p *Player) ReleaseMedia() error {
 	p.ListPlayer.Stop()
 	return p.ListPlayer.MediaList().Release()
