@@ -13,14 +13,14 @@ type DbusInstance struct {
 }
 
 type TrackMetadata struct {
-	TrackId     string
-	Length      int
-	ArtUrl      string
-	Album       string
-	AlbumArtist []string
-	Artist      []string
-	Created     string
-	Title       string
+	TrackId      string
+	Microseconds int
+	ArtUrl       string
+	Album        string
+	AlbumArtist  []string
+	Artist       []string
+	Created      string
+	Title        string
 }
 
 func CreateDbusInstance(player *Player, name string) (*DbusInstance, error) {
@@ -33,7 +33,7 @@ func CreateDbusInstance(player *Player, name string) (*DbusInstance, error) {
 		conn: conn,
 	}
 	mp2 := &MediaPlayer2{
-		dbus: dbusIns,
+		dbus:   dbusIns,
 		player: player,
 	}
 
@@ -63,7 +63,7 @@ func CreateDbusInstance(player *Player, name string) (*DbusInstance, error) {
 func (d *DbusInstance) SetMetadata(trackMetadata *TrackMetadata) error {
 	meta := &MetadataMap{
 		"mpris:trackid": dbus.ObjectPath("/org/mpris/MediaPlayer2/TrackList/" + trackMetadata.TrackId),
-		"mpris:length":  trackMetadata.Length,
+		"mpris:length":  trackMetadata.Microseconds,
 		"mpris:artUrl":  trackMetadata.ArtUrl,
 
 		"xesam:album":          trackMetadata.Album,
