@@ -98,6 +98,24 @@ func (d *DbusInstance) SetPosition(dur time.Duration) error {
 	return nil
 }
 
+func (d *DbusInstance) SetPlay() error {
+	err := d.props.Set("org.mpris.MediaPlayer2.Player", "PlaybackStatus", dbus.MakeVariant("Playing"))
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (d *DbusInstance) SetPause() error {
+	err := d.props.Set("org.mpris.MediaPlayer2.Player", "PlaybackStatus", dbus.MakeVariant("Paused"))
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
 func (d *DbusInstance) Close() {
 	d.conn.Close()
 }
