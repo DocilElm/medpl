@@ -27,7 +27,7 @@ func (m *MediaPlayer2) properties() map[string]*prop.Prop {
 
 func (m *MediaPlayer2) playerProps() map[string]*prop.Prop {
 	return map[string]*prop.Prop{
-		"PlaybackStatus": newProp("Playing", nil),
+		"PlaybackStatus": newProp("Paused", nil),
 		"Rate":           newProp(1.0, notImplemented),
 		"Metadata":       newProp(MetadataMap{}, nil),
 		"Volume":         newProp(float64(100), nil),
@@ -38,7 +38,7 @@ func (m *MediaPlayer2) playerProps() map[string]*prop.Prop {
 		"CanGoPrevious":  newProp(true, nil),
 		"CanPlay":        newProp(true, nil),
 		"CanPause":       newProp(true, nil),
-		"CanSeek":        newProp(false, nil),
+		"CanSeek":        newProp(true, nil),
 		"CanControl":     newProp(true, nil),
 	}
 }
@@ -79,7 +79,6 @@ func (m *MediaPlayer2) PlayPause() *dbus.Error {
 }
 
 func (m *MediaPlayer2) Next() *dbus.Error {
-	// TODO: set metadata
 	if err := m.player.ListPlayer.PlayNext(); err != nil {
 		return dbus.MakeFailedError(err)
 	}
@@ -88,7 +87,6 @@ func (m *MediaPlayer2) Next() *dbus.Error {
 }
 
 func (m *MediaPlayer2) Previous() *dbus.Error {
-	// TODO: set metadata
 	player, err := m.player.GetPlayer()
 	if err == nil {
 		mediaPos, err := player.MediaTime()
