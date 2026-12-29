@@ -129,6 +129,21 @@ func (p *Player) ParsePaths(paths []string) ([]*vlc.Media, error) {
 	return mediaList, nil
 }
 
+func (p *Player) ParsePath(path string) (*vlc.Media, error) {
+	media, err := vlc.NewMediaFromPath(path)
+	if err != nil {
+		return nil, fmt.Errorf("failed to create media from path %w", err)
+	}
+	if err = media.ParseWithOptions(-1, vlc.MediaParseLocal, vlc.MediaParseNetwork); err != nil {
+		return nil, fmt.Errorf("failed to parse media from path %w", err)
+	}
+	if err = p.MediaList.AddMedia(media); err != nil {
+		return nil, fmt.Errorf("failed to add media from parsePath %w", err)
+	}
+
+	return media, nil
+}
+
 func (p *Player) Play() error {
 	return p.ListPlayer.Play()
 }
