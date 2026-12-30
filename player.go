@@ -12,8 +12,9 @@ type Player struct {
 	MediaList  *vlc.MediaList
 }
 
-func NewPlayer(name string) (*Player, error) {
-	if err := vlc.Init("--no-video", "--quiet"); err != nil {
+func NewPlayer(name string, opts ...string) (*Player, error) {
+	// "--no-video", "--quiet"
+	if err := vlc.Init(opts...); err != nil {
 		return nil, err
 	}
 	if err := vlc.SetAppName(name, "Mozilla/5.0 (" + name + ")"); err != nil {
