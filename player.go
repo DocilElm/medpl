@@ -185,6 +185,25 @@ func (p *Player) GetMedia() (*vlc.Media, error) {
 	return media, nil
 }
 
+// gets the currently playing [vlc.Media]'s index in the [vlc.MediaList] list
+//  // NOTE: if there is no media playing, this will error
+func (p *Player) GetMediaIdx() (int, error) {
+	if !p.IsPlaying() {
+		return -1, errors.New("not currently playing any media")
+	}
+	media, err := p.GetMedia()
+	if err != nil {
+		return -1, err
+	}
+
+	idx, err := p.MediaList.IndexOfMedia(media)
+	if err != nil {
+		return -1, err
+	}
+
+	return idx, nil
+}
+
 // gets the [vlc.EventManager] from the current [Player.ListPlayer]
 func (p *Player) GetEventManager() (*vlc.EventManager, error) {
 	manager, err := p.ListPlayer.EventManager()
