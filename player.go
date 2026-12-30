@@ -1,6 +1,7 @@
 package medpl
 
 import (
+	"errors"
 	"fmt"
 
 	vlc "github.com/adrg/libvlc-go/v3"
@@ -103,7 +104,7 @@ func (p *Player) StreamPaths(paths []string) error {
 	return nil
 }
 
-// parses the path's media data and stores it in the [vlc.Media]'s metadata
+// parses the paths' media data and stores it in the [vlc.Media]'s metadata
 // so it can be used to set the dbus metadata later on rather than manually
 // having to store this data
 //  // NOTE: this does NOT play the media, you have to manually do that
@@ -129,6 +130,11 @@ func (p *Player) ParsePaths(paths []string) ([]*vlc.Media, error) {
 	return mediaList, nil
 }
 
+// parses the path's media data and stores it in the [vlc.Media]'s metadata
+// so it can be used to set the dbus metadata later on rather than manually
+// having to store this data
+//  // NOTE: this does NOT play the media, you have to manually do that
+//  // after each media is parsed
 func (p *Player) ParsePath(path string) (*vlc.Media, error) {
 	media, err := vlc.NewMediaFromPath(path)
 	if err != nil {
