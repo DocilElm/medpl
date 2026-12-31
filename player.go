@@ -205,6 +205,17 @@ func (p *Player) GetMediaIdx() (int, error) {
 	return idx, nil
 }
 
+// returns the index of the specified [vlc.Media]
+// from the [vlc.MediaList] list
+func (p *Player) IndexOf(media *vlc.Media) (int, error) {
+	idx, err := p.MediaList.IndexOfMedia(media)
+	if err != nil {
+		return -1, err
+	}
+
+	return idx, nil
+}
+
 // gets the [vlc.EventManager] from the current [Player.ListPlayer]
 func (p *Player) GetEventManager() (*vlc.EventManager, error) {
 	manager, err := p.ListPlayer.EventManager()
