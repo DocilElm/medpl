@@ -12,6 +12,10 @@ type Player struct {
 	MediaList  *vlc.MediaList
 }
 
+// creates a new media player, allowing options.
+// previously arguments `"--no-video", "--quiet"` were hard coded to this
+// but now it allows you to set any args, though this will still be developed
+// under the "audio only" area
 func NewPlayer(name string, opts ...string) (*Player, error) {
 	// "--no-video", "--quiet"
 	if err := vlc.Init(opts...); err != nil {
